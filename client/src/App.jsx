@@ -42,9 +42,6 @@ function App() {
   const [currentTime, setCurrentTime] = useState(Date.now())
 
   const [search, setSearch] = useState('')
-
-  const [selectedCategoryId, setSelectedCategoryId] = useState(null)
-
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
@@ -741,18 +738,11 @@ function App() {
     return `${days} days, ${hours} hours, ${minutes} minutes`
   }
 
-  const filteredDatasets = datasets.filter((dataset) => {
-    const matchesSearch =
-        `${dataset.dataset_name} ${dataset.description || ''} ${dataset.file_name}`
-            .toLowerCase()
-            .includes(search.toLowerCase())
-
-    const matchesCategory =
-        selectedCategoryId === null ||
-        Number(dataset.category_id) === Number(selectedCategoryId)
-
-    return matchesSearch && matchesCategory
-  })
+  const filteredDatasets = datasets.filter((dataset) =>
+      `${dataset.dataset_name} ${dataset.description || ''} ${dataset.file_name}`
+          .toLowerCase()
+          .includes(search.toLowerCase())
+  )
 
   if (!token) {
     return (
@@ -1111,15 +1101,7 @@ function App() {
 
                   <div className="category-list">
                     {categories.map((category, index) => (
-                        <div
-                            className="category-item"
-                            key={category.category_id}
-                            onClick={() => {
-                              setSelectedCategoryId(category.category_id)
-                              setSearch('')
-                              navigateTo('library')
-                            }}
-                        >
+                        <div className="category-item" key={category.category_id}>
                           <span className={`category-icon color-${index % 4}`}>▦</span>
                           <span>{category.category_name}</span>
                           <span className="category-arrow">›</span>
